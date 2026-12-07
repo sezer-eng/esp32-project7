@@ -248,6 +248,7 @@ if(v===OK){try{localStorage.setItem('auth',OK)}catch(x){}lg.style.display='none'
 <div class="row"><div class="av" style="--c:#6ee0ff">م</div>مقتدى ثائر زكي</div>
 <div class="row"><div class="av" style="--c:#7b8cff">ع</div>عطا الله منير منعم</div>
 <div class="row"><div class="av" style="--c:#3ee0c4">م</div>مهدي مرتضى سبتي</div>
+<div class="row"><div class="av" style="--c:#ffcf6b">م</div>محمد مردان عبد الكريم</div>
 </div>
 <button type="button" class="lbtn alt" id="logout" style="margin-top:22px">تسجيل الخروج</button>
 </div></section>
@@ -355,12 +356,12 @@ var S=Object.assign({},S0);
 var AL={};
 function hy(k,v,on,off){if(!AL[k]&&v>=on)AL[k]=true;else if(AL[k]&&v<off)AL[k]=false;return !!AL[k]}
 var C=[
- {k:'temp',n:'حرارة الجو',ic:'🌡️',c:'--t',u:'°م',max:50,st:function(v){return v<18?['بارد',0]:v<32?['معتدل',0]:['حار',0]}},
- {k:'hum',n:'رطوبة الجو',ic:'💧',c:'--h',u:'%',max:100,st:function(v){return v<30?['جاف',0]:v<=70?['مريح',0]:['رطب جداً',0]}},
+ {k:'temp',n:'نسبة حرارة الجو',ic:'🌡️',c:'--t',u:'°م',max:50,st:function(v){return v<18?['بارد',0]:v<32?['معتدل',0]:['حار',0]}},
+ {k:'hum',n:'نسبة رطوبة الجو',ic:'💧',c:'--h',u:'%',max:100,st:function(v){return v<30?['جاف',0]:v<=70?['مريح',0]:['رطب جداً',0]}},
  {k:'gas',n:'نسبة الغاز (MQ-2)',ic:'🔥',c:'--g',u:'%',max:100,st:function(v){return hy('gas',v,60,45)?['إنذار: تسرب غاز',1]:v>=30?['تحذير',0]:['آمن',0]}},
- {k:'rain',n:'المطر',ic:'🌧️',c:'--r',u:'%',max:100,st:function(v){return v<10?['لا يوجد مطر',0]:v<50?['رذاذ',0]:['مطر غزير',0]}},
- {k:'flame',n:'حساس الحريق',ic:'🚨',c:'--f',u:'%',max:100,st:function(v){return hy('flame',v,50,21)?['إنذار: تم كشف لهب!',1]:['لا يوجد حريق',0]}},
- {k:'water',n:'مستوى الماء',ic:'🌊',c:'--w',u:'%',max:100,st:function(v){return hy('water',v,70,60)?['إنذار: خطر فيضان',1]:v>=50?['مرتفع',0]:['طبيعي',0]}}
+ {k:'rain',n:'نسبة المطر',ic:'🌧️',c:'--r',u:'%',max:100,st:function(v){return v<10?['لا يوجد مطر',0]:v<50?['رذاذ',0]:['مطر غزير',0]}},
+ {k:'flame',n:'نسبة الحريق',ic:'🚨',c:'--f',u:'%',max:100,st:function(v){return hy('flame',v,50,21)?['إنذار: تم كشف لهب!',1]:['لا يوجد حريق',0]}},
+ {k:'water',n:'نسبة مستوى الماء',ic:'🌊',c:'--w',u:'%',max:100,st:function(v){return hy('water',v,70,60)?['إنذار: خطر فيضان',1]:v>=50?['مرتفع',0]:['طبيعي',0]}}
 ];
 var AC=null,muted=true,alarmT=null,lastPushTitle="",notifTimer=null;
 function unlock(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume()}catch(e){}}
