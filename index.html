@@ -499,6 +499,7 @@ function got(d){lastMsg=Date.now();live=true;setLive(true);updateData(d)}
 
 function connect(){
  drop();var m=cfg.mode||'local',a=cfg[m];
+ if(a)a=a.replace(/\s+/g,'').trim();
  if(m==='local'&&!a&&location.protocol==='http:')a=location.hostname;
  if(!a){setLive(false);return}
  if(m==='net'){
@@ -509,11 +510,20 @@ function connect(){
   mq.on('offline',function(){live=false;setLive(false)});
   return;
  }
- var w;try{w=new WebSocket('ws://'+a+':81')}catch(e){setLive(false);return}
+ var w;try{w=new WebSocket('ws://'+a+':81')}catch(e){
+  if(location.protocol==='https:'){document.getElementById('cs').textContent='افتح http://'+a+' مباشرة'}
+  else{setLive(false)}
+  return;
+ }
  ws=w;
  w.onopen=function(){lastMsg=Date.now();live=true;setLive(true)};
  w.onmessage=function(e){try{got(JSON.parse(e.data))}catch(x){}};
- w.onclose=function(){live=false;setLive(false);setTimeout(function(){if(ws===w)connect()},5000)};
+ w.onclose=function(){
+  live=false;
+  if(location.protocol==='https:'){document.getElementById('cs').textContent='افتح http://'+a+' مباشرة'}
+  else{setLive(false)}
+  setTimeout(function(){if(ws===w)connect()},5000);
+ };
 }
 
 setInterval(function(){if(live&&Date.now()-lastMsg>35000){live=false;setLive(false)}},5000);
@@ -523,7 +533,8 @@ document.getElementById('m-local').onclick=function(){setMode('local')};
 document.getElementById('m-net').onclick=function(){setMode('net')};
 document.getElementById('cancel').onclick=function(){ov.hidden=true};
 document.getElementById('save').onclick=function(){
- cfg[mode]=document.getElementById('addr').value.trim();cfg.mode=mode;
+ var val=document.getElementById('addr').value.replace(/\s+/g,'').trim();
+ cfg[mode]=val;cfg.mode=mode;
  try{localStorage.setItem('cfg',JSON.stringify(cfg))}catch(e){}
  ov.hidden=true;connect();applyMode();
 };
